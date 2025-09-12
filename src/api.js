@@ -49,21 +49,20 @@ export const fetchCampaigns = async (appId, params, abortSignal) => {
 
 
 export const fetchEngagement = async (appId, params, abortSignal) => {
-    const url = `https://controlleopard.furiousapi.com/api/v2/apps/${appId}/dashboard_statistics/engagement?range=${params.range || 7}`;
+    const url = `https://controljaguar.furiousapi.com/api/v2/apps/${appId}/dashboard_statistics/engagement?range=${params.range || 7}`;
 
     const headers = {
         Accept: 'application/json',
         'Content-Type': 'application/json',
         'User-Agent':
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
-        Referer:
-            'https://controlleopard.furiousapi.com/mobile/apps/5ae07be64753364695040000/dashboards/email',
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36',
+        Referer: `https://controljaguar.furiousapi.com/mobile/apps/${appId}/opportunities`,
         Cookie: [
-            'user_token=2f2945ebe3d94090c37450e5e8ba0ddd02fe',
-            'XSRF-TOKEN=VUHbT%2B2%2Bv3KUYsNhqlRv%2FkIxc76Noxo1DMxzJUFAFD3ru%2BUiK6HBuVjDtv3vGfTDcXZuV373XnQQQb0EQHplOQ%3D%3D',
-            '_pulsate_session_cookie=B20xwuzdBs1dHRyR35yP2ocYz9%2B6aitxGq49yZEv%2FS%2BHKy9JrjythQbwsoa3lzVkgNpdq2Qn2MP%2B9ILw7ugGjT%2F8J4WRmFSFpvuXIsjPldy%2B%2BvW%2FwESEUScCml8X8VW9ResARJHQ8OHS1a45kd5n4LbpFpDaV2GP%2B6SNhjUubBqg72i0UmitLANXk%2FRQAjQwcpeiergMdnk%2BsmEygqaXROE265%2Banh%2F9o2UA8%2Fbl74UA4AOHbKGmBAArxMv3zqRcAD4TJ%2F7rIIqos8zIiVHqTTY1ppCcyWMO6Msr6DVTeA%3D%3D--ELdr3zsWVOCYr7xG--Jym%2F2HaEdC4Kw%2Fedvgv4pA%3D%3D'
+            'user_token=b30511e656eaaa9b4e2b2063e37eb7c71123',
+            'XSRF-TOKEN=KcWsDS48OD2oD1JQnR8LUxcEFqUQsv3B8QPEAE27vH3Tm6PTlfT17KymQ%2BFUR5CM%2FXlA6jf6cqlbt8jYQENcoQ%3D%3D',
+            '_pulsate_session_cookie=OMtMTAii0F67HjR4bnoWvvbuOKev%2BCSMJ9PTKIE7db51x%2FkyQa366b13bGn%2BXKeFCygEij3Fa1nsyqD4uJQneW1rKGLi1BRp0mqRnsb55I830hHdYSC7Eee3e9N9WKv14j7bqtv%2BiR%2BHTUzjXbezNHaOqgIvPljReBthB4XLBtGhwvQmWo5veB%2BQGGwMm3HRybGgC6qAp7ntVa2hkv7koNX22DSZb4KSnTDVUXLsCP5mlUGE1F%2BTyZvFN6buIpniaqeqcE9h6FJkNrBvrx7FmgTGrffW9qmPgVhvGiRaVw%3D%3D--D26rHYtyoyYQpwG7--q19lDptgz62jBo%2FCp%2BZeXw%3D%3D'
         ].join('; ')
-    }
+    };
 
     try {
         const res = await fetch(url, {
@@ -119,19 +118,18 @@ export const fetchEmail = async (appId, params, abortSignal) => {
 }
 
 export const fetchMobileAppDetails = async (appId, abortSignal) => {
-    const url = `https://controlleopard.furiousapi.com/mobile/apps/${appId}`;
+    const url = `https://controljaguar.furiousapi.com/mobile/apps/${appId}`;
 
     const headers = {
         Accept: 'application/json',
         'Content-Type': 'application/json',
         'User-Agent':
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
-        Referer:
-            `https://controlleopard.furiousapi.com/mobile/apps/${appId}/opportunities`,
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36',
+        Referer: `https://controljaguar.furiousapi.com/mobile/apps/${appId}/opportunities`,
         Cookie: [
-            'user_token=ab6cccfc49330540584a4e7ee7d203bd077e',
-            'XSRF-TOKEN=vE%2FZNOEUzIqM%2FafUFTyHAQOmO%2BasgNNTTwjNJLUUpFUOP%2FSxPdlVP9bGPKFShO3%2FoSvnlA4sonrIJ8R3CjJ9Lw%3D%3D',
-            '_pulsate_session_cookie=M4PVW1of2ghx4Rf7c5VC0ooOZYly9qcfaIhxdW3GGvMxJLO8%2FAgNl7DsBk3334okpHeE8hVD%2FLMUXOXRedlhRqiCHTpDO5aOqBsESwc2OmJb2sQ0U2SRHTi9XhCIYqUdgftMtoE7nzenH2Gcc1UI%2BKWKIdqJvukFAZeesqShRDbWLC17Xk29B43%2FdtJ5S18N87b92AYi5CdAuBQj8DQFCzk%2FypMQKrbqvOu%2FEcB3y4h7WJwyuV4y2FV0EFasIELtzRV813Fj1u5CXUgDIVMXFoclKnvMiqM6bg%2FzpIcYVg%3D%3D--TBrwcIc5qIU6JwQJ--Ub2gP7q8Yh2EVZJyqji7tA%3D%3D'
+            'user_token=b30511e656eaaa9b4e2b2063e37eb7c71123',
+            'XSRF-TOKEN=KcWsDS48OD2oD1JQnR8LUxcEFqUQsv3B8QPEAE27vH3Tm6PTlfT17KymQ%2BFUR5CM%2FXlA6jf6cqlbt8jYQENcoQ%3D%3D',
+            '_pulsate_session_cookie=OMtMTAii0F67HjR4bnoWvvbuOKev%2BCSMJ9PTKIE7db51x%2FkyQa366b13bGn%2BXKeFCygEij3Fa1nsyqD4uJQneW1rKGLi1BRp0mqRnsb55I830hHdYSC7Eee3e9N9WKv14j7bqtv%2BiR%2BHTUzjXbezNHaOqgIvPljReBthB4XLBtGhwvQmWo5veB%2BQGGwMm3HRybGgC6qAp7ntVa2hkv7koNX22DSZb4KSnTDVUXLsCP5mlUGE1F%2BTyZvFN6buIpniaqeqcE9h6FJkNrBvrx7FmgTGrffW9qmPgVhvGiRaVw%3D%3D--D26rHYtyoyYQpwG7--q19lDptgz62jBo%2FCp%2BZeXw%3D%3D'
         ].join('; ')
     };
 
@@ -149,18 +147,18 @@ export const fetchMobileAppDetails = async (appId, abortSignal) => {
 };
 
 export const fetchJourneyTemplates = async (appId, abortSignal) => {
-    const url = `https://controlleopard.furiousapi.com/api/v2/apps/${appId}/journey_templates`;
+    const url = `https://controljaguar.furiousapi.com/api/v2/apps/${appId}/journey_templates`;
 
     const headers = {
         Accept: 'application/json',
         'Content-Type': 'application/json',
         'User-Agent':
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
-        Referer: `https://controlleopard.furiousapi.com/mobile/apps/${appId}/opportunities`,
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36',
+        Referer: `https://controljaguar.furiousapi.com/mobile/apps/${appId}/opportunities`,
         Cookie: [
-            'user_token=f87c05cf23cea99eda5ede9efbe6cad99356',
-            'XSRF-TOKEN=Z3JxZA2Eir4Ng4PkrrvQQPqVRgZehF%2FQq7tDS66%2B%2BSw4eI9CvZKDj9%2BvW%2F9wPOwUOIAwuicjR3RW7nGbywU17w%3D%3D',
-            '_pulsate_session_cookie=3HzRyixBn%2BAVeTc%2FtCUrBZN6drY6t10JR%2BkG2A2PM6XRuUxVdGBJc%2FBM%2BpvtPlcQY29%2BQvyUqjN7bmCFPWuJDQs%2B8E%2BMFB%2BkHQeubdOmGjcSi8sRcdZE9ZFuVX3fgCPWmllGdX8y%2FcbKXPS3QSg6krHfiI9feplUzFTS8vYMijiu8Z8s7jtq59xBJ%2BlPmYANXnoylDQDSoc5%2BaPVmwyge1KZ0eKha2HCb2ybhouwxpvKedKQ1m4AQIz4hPHY0VkZYzcw1LLzfGLJxUWvHFQB84fXGyuXPSETdmHcKY%2BgWg%3D%3D--7ofS%2FUuWaUMWoz7q--cjB1017gF075PBWbS9KCqw%3D%3D'
+            'user_token=b30511e656eaaa9b4e2b2063e37eb7c71123',
+            'XSRF-TOKEN=KcWsDS48OD2oD1JQnR8LUxcEFqUQsv3B8QPEAE27vH3Tm6PTlfT17KymQ%2BFUR5CM%2FXlA6jf6cqlbt8jYQENcoQ%3D%3D',
+            '_pulsate_session_cookie=OMtMTAii0F67HjR4bnoWvvbuOKev%2BCSMJ9PTKIE7db51x%2FkyQa366b13bGn%2BXKeFCygEij3Fa1nsyqD4uJQneW1rKGLi1BRp0mqRnsb55I830hHdYSC7Eee3e9N9WKv14j7bqtv%2BiR%2BHTUzjXbezNHaOqgIvPljReBthB4XLBtGhwvQmWo5veB%2BQGGwMm3HRybGgC6qAp7ntVa2hkv7koNX22DSZb4KSnTDVUXLsCP5mlUGE1F%2BTyZvFN6buIpniaqeqcE9h6FJkNrBvrx7FmgTGrffW9qmPgVhvGiRaVw%3D%3D--D26rHYtyoyYQpwG7--q19lDptgz62jBo%2FCp%2BZeXw%3D%3D'
         ].join('; ')
     };
 
@@ -173,6 +171,42 @@ export const fetchJourneyTemplates = async (appId, abortSignal) => {
         return await res.json();
     } catch (err) {
         console.error('❌ Failed to fetch journey templates:', err);
+        throw err;
+    }
+};
+
+export const fetchJourneys = async (appId, params = {}, abortSignal) => {
+    const queryParams = new URLSearchParams({
+        page: params.page ? params.page.toString() : '1',
+        per_page: params.perPage ? params.perPage.toString() : '50',
+        order: params.order || 'desc'
+    });
+
+    const url = `https://controlleopard.furiousapi.com/api/v2/apps/${appId}/journeys?${queryParams}`;
+
+    const headers = {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'User-Agent':
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36',
+        Referer: `https://controlleopard.furiousapi.com/mobile/apps/${appId}/journeys`,
+        Cookie: [
+            'user_token=d551a9484157a34a9f04d8e1fbd3df54468b',
+            'XSRF-TOKEN=AUsgv9ERZItcHIuNP3CfoF2TVJfhe2gUsH305KK9l4sURd30ugWVCnWPiNomVm4QyPwKsKfU4cF1TtofcYHpKQ%3D%3D',
+            '_pulsate_session_cookie=KEObrNQTRAXElZEfkFiOg0AB5c0%2BJdvi53msJv1sTyS%2FQqp31gHcyJFy%2FVI0UdBCNv7RKwDXTiGojblZ3Je7P9h0GmLCz5dX9uakOBkgjMCuh5H%2FMknN23VJHFXzN1paoiVJjRa5XlAh092aqrxl7zR8su6H5c2maxgpSSHcHD8tcToiXqtq32QNiaRzf7jiLKHPSccsCFIx1Q9OlJGootNJBrMtXRbfEZb5gPryPVt0lYiUdXGpmm7z%2Bu8l7vZhH80ng%2BJL8jjdPqNTtCUMRyZpv0itDTCMOFVU4dvWvg%3D%3D--1VBDXi3je7WGESjY--R42A%2B2VTq%2B8SBrq2erMQsA%3D%3D'
+        ].join('; ')
+    };
+
+    try {
+        const res = await fetch(url, {
+            method: 'GET',
+            headers,
+            signal: abortSignal
+        });
+        const json = await res.json();
+        return json;
+    } catch (err) {
+        console.error('❌ Failed to fetch journeys:', err);
         throw err;
     }
 };
@@ -212,13 +246,12 @@ export const fetchPerformance = async (appId, abortSignal) => {
         Accept: 'application/json',
         'Content-Type': 'application/json',
         'User-Agent':
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
-        Referer:
-            `https://controlleopard.furiousapi.com/mobile/apps/${appId}/opportunities`,
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36',
+        Referer: `https://controlleopard.furiousapi.com/mobile/apps/${appId}/journeys`,
         Cookie: [
-            'user_token=684030eb405683bcc79a89e15915803eb684',
-            'XSRF-TOKEN=LUwbvnzjIbAjfr4OMOeEKSNkTnpjr%2FoP%2BAzNKfzeYZ9yRuWYzPUogfFSZhXuYLh94XE4xhoI4qsFWf%2F5mWWtXA%3D%3D',
-            '_pulsate_session_cookie=xchG9AjLcEqR%2BGyP7pZUnGs0fkxoFDWCDuPB2tFnbzL2tU95J119Ml2os2LA2csQALUFjWIvHQdaRWLzPLPJUgItAch2duuBLqEyzgJ3bHybfmUhqEeEYdqwfSowK%2FVyGcdx0%2B1YFNTBP7RgpJf004jdTVm1SfqQngIc1G8P5MkYkkXRbxbkccNbLGOy4mM0CUe0kpBT%2BOXLKX3p6uGEgU1DDEIfmGFMdXxuxQ5FwUnPwxO1MlC2Xov4Z3lbpFi8HLRkA%2FoWyCiFZwNEZRa03zVotk%2BMqXlFGS%2Bz4o4YNQ%3D%3D--RMxAw20x%2FWrWWwVD--0hqW2%2B6QfMvjb%2F%2BNRcMeNg%3D%3D'
+            'user_token=d551a9484157a34a9f04d8e1fbd3df54468b',
+            'XSRF-TOKEN=AUsgv9ERZItcHIuNP3CfoF2TVJfhe2gUsH305KK9l4sURd30ugWVCnWPiNomVm4QyPwKsKfU4cF1TtofcYHpKQ%3D%3D',
+            '_pulsate_session_cookie=KEObrNQTRAXElZEfkFiOg0AB5c0%2BJdvi53msJv1sTyS%2FQqp31gHcyJFy%2FVI0UdBCNv7RKwDXTiGojblZ3Je7P9h0GmLCz5dX9uakOBkgjMCuh5H%2FMknN23VJHFXzN1paoiVJjRa5XlAh092aqrxl7zR8su6H5c2maxgpSSHcHD8tcToiXqtq32QNiaRzf7jiLKHPSccsCFIx1Q9OlJGootNJBrMtXRbfEZb5gPryPVt0lYiUdXGpmm7z%2Bu8l7vZhH80ng%2BJL8jjdPqNTtCUMRyZpv0itDTCMOFVU4dvWvg%3D%3D--1VBDXi3je7WGESjY--R42A%2B2VTq%2B8SBrq2erMQsA%3D%3D'
         ].join('; ')
     };
 
@@ -233,6 +266,17 @@ export const fetchPerformance = async (appId, abortSignal) => {
         console.error('❌ Failed to fetch performance:', err);
         throw err;
     }
+
+    // const response = await fetch(
+    //     `http://localhost:3004/6870db7332aca69f465c4490/performance`
+    // )
+
+    // const json = await response.text()
+
+    // const payload = JSON.parse(json.length > 0 ? json : null, camelizeReviver)
+
+    // console.log('this is payload ', payload)
+    // return payload
 };
 
 export const fetchAnalytics = async (appId, options) => {

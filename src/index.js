@@ -3,7 +3,7 @@
 import express from 'express';
 import cors from 'cors';
 import axios from "axios";
-import { fetchCampaigns, fetchEmail, fetchEngagement, fetchJourneyTemplates, fetchMobileAppDetails, fetchNotificationTypes, fetchPerformance, fetchAnalytics } from "./api.js";
+import { fetchCampaigns, fetchEmail, fetchEngagement, fetchJourneyTemplates, fetchMobileAppDetails, fetchNotificationTypes, fetchPerformance, fetchAnalytics, fetchJourneys } from "./api.js";
 
 
 const app = express();
@@ -63,6 +63,9 @@ app.get('/:appId/email', async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
+
+    // Fetch email notifications
+
 });
 
 app.get('/:appId/engagement', async (req, res) => {
@@ -74,12 +77,42 @@ app.get('/:appId/engagement', async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
+
+    // const response = await fetch(
+    //     `http://localhost:3004/${appId}/engagement?range=${queryParams.range ?? ''}`
+    // )
+
+    // const json = await response.text()
+
+    // const payload = JSON.parse(json.length > 0 ? json : null, camelizeReviver)
+    // return payload
 });
+
+
 
 app.get('/:appId/journey_templates', async (req, res) => {
     const { appId } = req.params;
     try {
         const result = await fetchJourneyTemplates(appId);
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+
+    // const response = await fetch(
+    //     `http://localhost:3004/6870db7332aca69f465c4490/journey_templates`
+    // )
+
+    // const json = await response.text()
+
+    // const payload = JSON.parse(json.length > 0 ? json : null, camelizeReviver)
+
+    // return payload
+});
+app.get('/:appId/journeys', async (req, res) => {
+    const { appId } = req.params;
+    try {
+        const result = await fetchJourneys(appId);
         res.json(result);
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -90,10 +123,20 @@ app.get('/:appId/performance', async (req, res) => {
     const { appId } = req.params;
     try {
         const result = await fetchPerformance(appId);
+        console.log('this is the performance data:', result);
         res.json(result);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
+    // const response = await fetch(`http://localhost:3004/${appId}/performnance`)
+
+    // const json = await response.text()
+
+    // const payload = JSON.parse(json.length > 0 ? json : null, camelizeReviver)
+
+    // console.log('this is payload ', payload)
+    // return payload
+
 });
 
 app.get('/:appId', async (req, res) => {
@@ -107,6 +150,14 @@ app.get('/:appId', async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
+    // const response = await fetch(`http://localhost:3004/${appId}`)
+
+    // const json = await response.text()
+
+    // const payload = JSON.parse(json.length > 0 ? json : null, camelizeReviver)
+
+    // return payload
+
 });
 
 
@@ -119,6 +170,11 @@ app.get('/:appId/notification_types', async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
+
+    // const response = await fetch(`http://localhost:3004/${appId}/notification_types`)
+    // const json = await response.text()
+    // const payload = JSON.parse(json.length > 0 ? json : null, camelizeReviver)
+    // return payload
 });
 
 
