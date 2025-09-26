@@ -3,7 +3,9 @@
 import express from 'express';
 import cors from 'cors';
 import axios from "axios";
-import { fetchCampaigns, fetchEmail, fetchEngagement, fetchJourneyTemplates, fetchMobileAppDetails, fetchNotificationTypes, fetchPerformance, fetchAnalytics, fetchJourneys } from "./api.js";
+import { fetchCampaigns, fetchEmail, fetchEngagement, fetchJourneyTemplates, fetchMobileAppDetails, fetchNotificationTypes, fetchPerformance, fetchAnalytics, fetchJourneys, fetchAttributions } from "./api.js";
+
+
 
 
 const app = express();
@@ -189,6 +191,37 @@ app.get('/:appId/analytics', async (req, res) => {
         console.error(err.message);
         res.status(500).json({ error: err.message });
     }
+});
+
+
+// Route for fetching attributions
+app.get('/apps/:appId/attributions', async (req, res) => {
+    console.log('amazing',)
+    const { appId } = req.params;
+    const { page, perPage, sort, order } = req.query;
+    try {
+        const result = await fetchAttributions(appId, {
+            page: page ? Number(page) : undefined,
+            perPage: perPage ? Number(perPage) : undefined,
+            sort,
+            order
+        });
+
+        console.log('this is attribution', result);
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+
+    // const response = await fetch(
+    //   `http://localhost:3004/${appId}/attribution`
+    // )
+
+    // const json = await response.text()
+
+    // const payload = JSON.parse(json.length > 0 ? json : null, camelizeReviver)
+
+    // return payload
 });
 
 

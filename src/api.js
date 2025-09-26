@@ -296,3 +296,40 @@ export const fetchAnalytics = async (appId, options) => {
     const json = await res.json();
     return json;
 }
+
+export const fetchAttributions = async (appId, params = {}, abortSignal) => {
+    const queryParams = new URLSearchParams();
+    if (params.page) queryParams.append('page', params.page.toString());
+    if (params.perPage) queryParams.append('per_page', params.perPage.toString());
+    if (params.order) queryParams.append('order', params.order);
+    if (params.sort) queryParams.append('sort', params.sort);
+
+    const url = `https://controlleopard.furiousapi.com/api/v2/apps/${appId}/dashboard_statistics/attributions${queryParams.toString() ? '?' + queryParams.toString() : ''}`;
+
+    const headers = {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'User-Agent':
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
+        Referer:
+            `https://controlleopard.furiousapi.com/mobile/apps/${appId}/dashboards/attributions`,
+        Cookie: [
+            'user_token=2f2945ebe3d94090c37450e5e8ba0ddd02fe',
+            'XSRF-TOKEN=VUHbT%2B2%2Bv3KUYsNhqlRv%2FkIxc76Noxo1DMxzJUFAFD3ru%2BUiK6HBuVjDtv3vGfTDcXZuV373XnQQQb0EQHplOQ%3D%3D',
+            '_pulsate_session_cookie=B20xwuzdBs1dHRyR35yP2ocYz9%2B6aitxGq49yZEv%2FS%2BHKy9JrjythQbwsoa3lzVkgNpdq2Qn2MP%2B9ILw7ugGjT%2F8J4WRmFSFpvuXIsjPldy%2B%2BvW%2FwESEUScCml8X8VW9ResARJHQ8OHS1a45kd5n4LbpFpDaV2GP%2B6SNhjUubBqg72i0UmitLANXk%2FRQAjQwcpeiergMdnk%2BsmEygqaXROE265%2Banh%2F9o2UA8%2Fbl74UA4AOHbKGmBAArxMv3zqRcAD4TJ%2F7rIIqos8zIiVHqTTY1ppCcyWMO6Msr6DVTeA%3D%3D--ELdr3zsWVOCYr7xG--Jym%2F2HaEdC4Kw%2Fedvgv4pA%3D%3D'
+        ].join('; ')
+    };
+
+    try {
+        const res = await fetch(url, {
+            method: 'GET',
+            headers,
+            signal: abortSignal
+        });
+        const json = await res.json();
+        return json;
+    } catch (err) {
+        console.error('❌ Failed to fetch attributions:', err);
+        throw err;
+    }
+};
