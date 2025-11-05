@@ -147,18 +147,18 @@ export const fetchMobileAppDetails = async (appId, abortSignal) => {
 };
 
 export const fetchJourneyTemplates = async (appId, abortSignal) => {
-    const url = `https://controljaguar.furiousapi.com/api/v2/apps/${appId}/journey_templates`;
+    const url = `https://controlleopard.furiousapi.com/api/v2/apps/${appId}/journey_templates`;
 
     const headers = {
         Accept: 'application/json',
         'Content-Type': 'application/json',
         'User-Agent':
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36',
-        Referer: `https://controljaguar.furiousapi.com/mobile/apps/${appId}/opportunities`,
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36',
+        Referer: `https://controlleopard.furiousapi.com/mobile/apps/${appId}/opportunities`,
         Cookie: [
-            'user_token=b30511e656eaaa9b4e2b2063e37eb7c71123',
-            'XSRF-TOKEN=KcWsDS48OD2oD1JQnR8LUxcEFqUQsv3B8QPEAE27vH3Tm6PTlfT17KymQ%2BFUR5CM%2FXlA6jf6cqlbt8jYQENcoQ%3D%3D',
-            '_pulsate_session_cookie=OMtMTAii0F67HjR4bnoWvvbuOKev%2BCSMJ9PTKIE7db51x%2FkyQa366b13bGn%2BXKeFCygEij3Fa1nsyqD4uJQneW1rKGLi1BRp0mqRnsb55I830hHdYSC7Eee3e9N9WKv14j7bqtv%2BiR%2BHTUzjXbezNHaOqgIvPljReBthB4XLBtGhwvQmWo5veB%2BQGGwMm3HRybGgC6qAp7ntVa2hkv7koNX22DSZb4KSnTDVUXLsCP5mlUGE1F%2BTyZvFN6buIpniaqeqcE9h6FJkNrBvrx7FmgTGrffW9qmPgVhvGiRaVw%3D%3D--D26rHYtyoyYQpwG7--q19lDptgz62jBo%2FCp%2BZeXw%3D%3D'
+            'user_token=9471fc74b13371129b7af4988ff3b3a778d1',
+            'XSRF-TOKEN=xULh%2BxngWKgc2kEVC%2BF8TPLAwZpxpS1t4DHJ3m0f1vueyZw4gE%2FVheeenD7oAtVd5QXKNyK11SOvfbQHlESFOA%3D%3D',
+            '_pulsate_session_cookie=W2t4yy2C4sgauwZWge3vgRqku7Ju5F7qTcazW0KJYpuMqzS4h%2B%2FgmSnP%2FWT3ZywyzG76ThiWjzgniYUYAc9Bwqpd7dIiQF21e2ZrK1CWvSh4kEY5u7Utp6thc%2Bc23oOjDQCo8Rfn0m2bbzWYvMZ7F7eLdlyjY14WUYpF4wvZrjaN1CcG0AVt0AewhU%2BeEpZq41CRVh45Yy31CkOQudPDY6nEl1m%2BE4iTR9%2B8bxrt315sLNqjT7zwouN%2BTiEUN0YQ7CZTIlFKhEEMrIJMLjcuaUOw9tJK%2BASNVO9iyaQx%2BA%3D%3D--Djm1cHPXhTKNYZAF--DdV1yKEXYFfh9fUZaliSvQ%3D%3D'
         ].join('; ')
     };
 
